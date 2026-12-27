@@ -1,0 +1,93 @@
+@font-face{font-family:BookText;src:url(source-serif-4.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Display;src:url(dm-serif-display.woff2);font-display:swap}
+@font-face{font-family:Sans;src:url(dm-sans.woff2);font-weight:100 900;font-display:swap}
+:root{--ink:#211f1a;--paper:#faf6eb;--red:#c33d24;--line:#887f6b88;--word:min(11.2vw,16.5svh,11.5rem)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem Sans,Arial,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:url(grain.svg);opacity:.12;mix-blend-mode:multiply;z-index:3}
+.sheet{width:calc(100% - clamp(44px,9vw,180px));max-width:100rem;margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,.brand,.utilities,button,footer{display:flex;align-items:center}
+header{justify-content:space-between;padding:clamp(14px,3svh,38px) 0 clamp(12px,2.45svh,30px);border-bottom:1px solid var(--line)}
+.brand{font:400 2rem/1 Display,Georgia,serif;letter-spacing:-.045em;gap:.35em}
+.brand img{width:1.19em;height:auto}
+button{appearance:none;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0;justify-content:center;min-height:44px;min-width:44px;gap:.56em;transition:color .18s,transform .18s,background .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--red);outline-offset:5px;border-radius:5px}
+button svg{width:1.35em;height:1.35em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.utilities{gap:1.2rem;font-size:.97rem;font-weight:580}
+.rule{height:1.25rem;width:1px;background:var(--line)}
+#audio{margin-right:-.5rem}
+#audio svg{width:1.5rem;height:1.5rem}
+[aria-pressed=true] .off,[aria-pressed=false] .waves{display:none}
+main{flex:auto;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:4svh 0 5svh}
+.vignette{width:min(35svh,38vw,380px);aspect-ratio:1.5;position:relative;mix-blend-mode:multiply;user-select:none;pointer-events:none}
+.vignette img,.vignette svg{position:absolute;inset:0;width:100%;height:auto}
+.vignette img{clip-path:polygon(0 0,100% 0,100% 25%,93% 25%,92% 19%,84.1% 19%,84.5% 23%,84% 24.6%,83.3% 22%,81% 19.5%,77% 19.5%,74% 49%,100% 49%,100% 100%,0 100%)}
+#initial{font:400 326px Display,Georgia,serif;fill:#cf321c}
+.stage{width:100%;height:calc(1.23 * var(--word));margin:clamp(12px,2svh,32px) 0 clamp(6px,1.8svh,30px);display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+h1{font:530 var(--word)/1 BookText,Georgia,serif;font-variation-settings:'opsz' 55;letter-spacing:-.055em;padding-right:.055em;margin:0;white-space:nowrap;width:max-content;position:relative;top:-.03em}
+.letters{position:absolute;inset:0;pointer-events:none}
+.letters span{position:absolute;top:0;animation:print .39s cubic-bezier(.21,.88,.32,1.16) both;animation-delay:var(--delay)}
+@keyframes print{0%{opacity:0;transform:translateY(-.25em) rotate(-8deg)}52%{opacity:1;transform:translateY(.025em) rotate(1deg)}100%{opacity:1;transform:none}}
+#show{color:#60594d;font-size:1.025rem;font-weight:510;padding:0 10px}
+#show svg{width:1.32em}
+#draw{margin-top:clamp(28px,5.65svh,72px);background:var(--red);color:#fffaf1;font:580 1.48rem/1.15 BookText,Georgia,serif;letter-spacing:-.025em;border:1px solid #ac331d;border-radius:10px;box-shadow:0 3px 0 #8f2918,0 5px 8px #572e1212,inset 0 1px #ffffff29;padding:.72em 1.6em;min-width:10.25em;gap:.57em}
+#draw svg{width:1.1em;height:1.1em}
+@media(hover:hover){button:hover,#show:hover{color:var(--red)}#draw:hover{background:#b5361f;color:white;transform:translateY(-2px)}.done:hover{background:var(--red);color:white}}
+#draw:active{transform:translateY(2px);box-shadow:0 1px #8f2918}
+footer{gap:1.2rem;padding:0 0 clamp(18px,4svh,54px)}
+footer:before,footer:after{content:'';height:1px;background:var(--line);flex:1}
+footer svg{width:100px;stroke:var(--ink);fill:var(--ink);opacity:.86}
+dialog{color:var(--ink);background:var(--paper);max-width:min(30rem,90vw);width:100%;max-height:90svh;border:1px solid #867b61;border-radius:12px;box-shadow:0 20px 90px #24180833;padding:3.5rem clamp(24px,5vw,46px) 2.2rem;text-align:center}
+dialog::backdrop{background:#251e1670;backdrop-filter:blur(7px)}
+dialog>form{position:absolute;top:7px;right:7px}
+dialog[open]{animation:appear .18s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+h2{font:560 2.65rem/1.12 BookText,Georgia,serif;letter-spacing:-.045em;margin:0}
+#part{display:block;margin-top:.55rem;color:var(--red);font:italic 1.15rem Georgia,serif}
+#meaning{font:450 1.46rem/1.4 BookText,Georgia,serif;margin:1.35rem 0 2rem}
+#instructions{text-align:left;line-height:1.5;font-weight:430}
+ol{padding-left:1.4em;margin:1.6em 0 1em}
+li{margin:.85em 0;padding-left:.3em}
+li::marker{color:var(--red);font:600 1.1em BookText,Georgia,serif}
+#instructions p{padding-top:1em;border-top:1px solid var(--line)}
+.done{margin:1.4rem auto 0;background:var(--ink);color:var(--paper);font-weight:560;border-radius:7px;padding:.6em 1.4em}
+@media(max-width:760px){
+ :root{--word:min(18.6vw,14svh)}
+ .brand{font-size:1.67rem}
+ .utilities{gap:.72rem;font-size:.9rem}
+ .vignette{width:min(58vw,32svh)}
+ .stage{margin:3.3svh 0 2.2svh}
+ #draw{font-size:1.32rem;margin-top:6svh}
+ #show{font-size:1rem}
+ footer svg{width:82px}
+ footer{gap:.9rem}
+}
+@media(max-width:490px){
+ .utilities{gap:.3rem;margin-right:-8px}
+ .rule{height:1.05rem}
+ #audio{margin-right:0}
+ #help span{display:none}
+ #help svg{width:1.45rem;height:1.45rem}
+}
+@media(max-height:600px){
+ header{padding:5px 0}
+ .brand{font-size:1.45rem}
+ main{padding:12px 0}
+ footer{padding-bottom:6px}
+ .vignette{width:28svh}
+ .stage{margin:6px 0 0}
+ #draw{margin-top:12px;font-size:1.12rem}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .vignette{display:none}
+ .stage{margin:0}
+ footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media(min-width:761px) and (min-height:601px) and (max-height:730px){
+ :root{--word:min(11.2vw,15svh)}
+ .vignette{width:30svh}
+ main{padding:2svh 0 3svh}
+ #draw{margin-top:4.5svh;font-size:1.32rem}
+ footer{padding-bottom:2.5svh}
+}
